@@ -92,3 +92,6 @@ if command -v carapace &> /dev/null; then
 	zstyle ':completion:*:git:*' group-order 'main commands' 'alias commands' 'external commands'
 	_cache_source carapace _carapace
 fi
+
+# Bun completions
+[[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"

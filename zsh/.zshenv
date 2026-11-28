@@ -10,12 +10,14 @@ export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
 # Environment variables
 export SDKMAN_DIR="$HOME/.sdkman"
 export GOPATH="$HOME/go"
+export BUN_INSTALL="$HOME/.bun"
 
 export EDITOR='nvim'
 [[ -n $SSH_CONNECTION ]] && export EDITOR='vim'
 
 # PATH
 path_dirs=(
+  "$BUN_INSTALL/bin"
   "$HOMEBREW_PREFIX/bin"
   "$HOMEBREW_PREFIX/sbin"
   "$GOPATH/bin"
