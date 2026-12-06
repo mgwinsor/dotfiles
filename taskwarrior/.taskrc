@@ -53,3 +53,19 @@ news.version=3.5.0
 sync.aws.region=ap-southeast-1
 sync.aws.bucket=tasks-d8b965e5
 sync.aws.profile=taskwarrior-creds
+
+# GTD Weekly Review
+report.review.description=GTD Weekly Review
+report.review.columns=id,project,description
+report.review.labels=ID,Phase,Description
+report.review.filter=+PENDING -WAITING project:personal.review
+report.review.sort=project+/,description+
+report.review.context=0
+
+# GTD Inbox
+report.inbox.description=Unprocessed tasks
+report.inbox.columns=id,entry.age,description
+report.inbox.labels=ID,Age,Description
+report.inbox.filter=+PENDING -WAITING +inbox
+report.inbox.sort=entry+
+report.inbox.context=0
