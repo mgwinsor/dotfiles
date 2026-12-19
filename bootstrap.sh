@@ -64,4 +64,18 @@ fi
 
 echo "📦 Stowing dotfiles..."
 mkdir -p "$HOME/.config/herdr"
-stow -d "$SCRIPT_DIR" --target "$HOME" nvim tmux zsh starship ghostty alacritty taskwarrior opencode herdr
+stow -d "$SCRIPT_DIR" --target "$HOME" nvim tmux zsh starship ghostty alacritty opencode herdr
+
+# Taskwarrior writes the active context to ~/.taskrc.
+TASKRC="$HOME/.taskrc"
+TRACKED_TASKRC="$SCRIPT_DIR/taskwarrior/.taskrc"
+if [[ -L "$TASKRC" && "$TASKRC" -ef "$TRACKED_TASKRC" ]]; then
+	echo "📦 Replacing the Taskwarrior symlink with a local config..."
+	LOCAL_TASKRC="$(mktemp "$HOME/.taskrc.XXXXXX")"
+	printf 'include %s\n' "$TRACKED_TASKRC" > "$LOCAL_TASKRC"
+	sed -n '/^context=/p' "$TASKRC" >> "$LOCAL_TASKRC"
+	mv -f "$LOCAL_TASKRC" "$TASKRC"
+elif [[ ! -e "$TASKRC" && ! -L "$TASKRC" ]]; then
+	echo "📦 Creating a local Taskwarrior config..."
+	printf 'include %s\n' "$TRACKED_TASKRC" > "$TASKRC"
+fi
