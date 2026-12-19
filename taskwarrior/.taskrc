@@ -53,3 +53,19 @@ report.inbox.labels=ID,Age,Description
 report.inbox.filter=+PENDING -WAITING +inbox
 report.inbox.sort=entry+
 report.inbox.context=0
+
+# Exclude long-term tasks from the next report
+report.next.filter=+PENDING -SCHEDULED -WAITING -someday
+
+# GTD Someday
+report.someday.description=Someday tasks
+report.someday.columns=id,entry.age,description
+report.someday.labels=ID,Age,Description
+report.someday.filter=+PENDING +someday
+report.someday.sort=entry+
+report.someday.context=0
+
+# Top-level project contexts
+context.career.read=( project.is:career or project.startswith:career. )
+context.personal.read=( project.is:personal or project.startswith:personal. )
+context.work.read=( project.is:work or project.startswith:work. )
