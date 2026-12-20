@@ -56,6 +56,7 @@ report.inbox.context=0
 
 # Exclude long-term tasks from the next report
 report.next.filter=+PENDING -SCHEDULED -WAITING -someday
+report.next.columns=id,start.age,entry.age,depends,priority,project,tags,recur,scheduled.countdown,due.relative,until.remaining,description.count,urgency
 
 # GTD Someday
 report.someday.description=Someday tasks
