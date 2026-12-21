@@ -54,8 +54,8 @@ report.inbox.filter=+PENDING -WAITING +inbox
 report.inbox.sort=entry+
 report.inbox.context=0
 
-# Exclude long-term tasks from the next report
-report.next.filter=+PENDING -SCHEDULED -WAITING -someday
+# Show actionable tasks, including scheduled tasks once their start time arrives.
+report.next.filter=+READY -someday
 report.next.columns=id,start.age,entry.age,depends,priority,project,tags,recur,scheduled.countdown,due.relative,until.remaining,description.count,urgency
 
 # GTD Someday
