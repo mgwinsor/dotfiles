@@ -63,8 +63,8 @@ else
 fi
 
 echo "📦 Stowing dotfiles..."
-mkdir -p "$HOME/.config/herdr"
-stow -d "$SCRIPT_DIR" --target "$HOME" nvim tmux zsh starship ghostty alacritty opencode herdr
+mkdir -p "$HOME/.config/herdr" "$HOME/.config/rex"
+stow -d "$SCRIPT_DIR" --target "$HOME" nvim tmux zsh starship ghostty alacritty opencode herdr rex
 
 # Taskwarrior writes the active context to ~/.taskrc.
 TASKRC="$HOME/.taskrc"
