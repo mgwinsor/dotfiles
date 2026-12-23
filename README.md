@@ -42,6 +42,12 @@ to the pane.
 `[` enters Rex's vi-style copy mode (`v` to select, `Ctrl+v` for a rectangle,
 `y` to yank); `]` pastes from the clipboard. `s` opens Rex's session picker.
 
+Press the prefix, then `w`, to open a worktree in a new tab in the current Rex
+session. When the focused terminal's repository has multiple worktrees, pick
+one by branch, commit, or path. This also works from a pane whose Codex
+process is still in the original checkout. The command palette action is
+**Open Git Worktree in New Tab**.
+
 ### Herdr and OpenCode
 
 On a fresh machine, stow the shared configs and install the Herdr plugin used
