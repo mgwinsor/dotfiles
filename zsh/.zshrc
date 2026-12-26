@@ -11,6 +11,7 @@ source ${zsh_plugins}.zsh
 # Source custom files
 [[ -f "${ZDOTDIR:-$HOME}/.zsh_aliases" ]] && source "${ZDOTDIR:-$HOME}/.zsh_aliases"
 [[ -f "${ZDOTDIR:-$HOME}/.zsh_aichat" ]] && source "${ZDOTDIR:-$HOME}/.zsh_aichat"
+[[ -f "${ZDOTDIR:-$HOME}/.zsh_play" ]] && source "${ZDOTDIR:-$HOME}/.zsh_play"
 
 # Set emacs mode
 bindkey -e

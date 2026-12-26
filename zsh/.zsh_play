@@ -1,0 +1,64 @@
+_play_steam_game() {
+  local app="$1"
+  shift
+
+  local executable
+  executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist") || return $?
+  executable="$app/Contents/MacOS/$executable"
+
+  # Steam can relaunch the game in a process that open -W doesn't wait for.
+  open -a "$app" --args "$@" || return $?
+
+  local deadline=$((SECONDS + 30))
+  until /bin/ps -ww -U "$EUID" -o comm= | /usr/bin/grep -Fxq -- "$executable"; do
+    if (( SECONDS >= deadline )); then
+      print -u2 -- "play: game process did not appear: ${app:t}"
+      return 1
+    fi
+    sleep 0.25
+  done
+
+  # The first process can exit before Steam starts the replacement.
+  local last_seen=$SECONDS
+  while (( SECONDS - last_seen < 5 )); do
+    sleep 1 || return $?
+    if /bin/ps -ww -U "$EUID" -o comm= | /usr/bin/grep -Fxq -- "$executable"; then
+      last_seen=$SECONDS
+    fi
+  done
+}
+
+play() {
+  local game="${1:-}"
+  if [[ -z "$game" ]]; then
+    print -u2 'Usage: play <game_name> [extra_args...]'
+    return 1
+  fi
+  shift
+
+  local app="/Applications/$game.app"
+  local -a steam_apps
+  [[ -d "$app" ]] || app="$HOME/Applications/$game.app"
+  if [[ ! -d "$app" ]]; then
+    setopt localoptions extendedglob
+    steam_apps=("$HOME/Library/Application Support/Steam/steamapps/common"/*/(#i)"$game".app(N/))
+    app="${steam_apps[1]:-}"
+  fi
+
+  timew start gaming "$game" || return $?
+
+  local game_status=0 stop_status=0
+  {
+    if (( $#steam_apps )); then
+      _play_steam_game "$app" "$@" || game_status=$?
+    elif [[ -d "$app" ]]; then
+      open -W -a "$app" --args "$@" || game_status=$?
+    else
+      "$game" "$@" || game_status=$?
+    fi
+  } always {
+    timew stop gaming "$game" || stop_status=$?
+  }
+
+  return $((game_status ? game_status : stop_status))
+}
