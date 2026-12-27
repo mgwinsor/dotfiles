@@ -25,6 +25,10 @@ data.location=/Users/michaelwinsor/.task
 #include solarized-light-256.theme
 #include no-color.theme
 
+# Keep +next readable on both the terminal and blocking-task backgrounds.
+color.tag.next=rgb135
+color.blocking=rgb445 on rgb101
+
 # Urgency tuning
 urgency.annotations.coefficient=0.0          # annotations are context, not priority
 urgency.tags.coefficient=0.0                 # tags are context, not priority
