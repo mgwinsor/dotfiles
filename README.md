@@ -34,7 +34,8 @@ The prefix is `Ctrl+Space`, or `Ctrl+Option+Space` if macOS intercepts it to
 switch input sources. Use `v` / `-` to split right / down, `c` to open a tab,
 `h/j/k/l` to focus panes, `m` to zoom, `x` to close, and `r` to reload. New
 shells inherit the focused terminal's working directory. Use `n` / `p` to
-cycle tabs or `1`–`9` to select a tab by position within the current session.
+cycle tabs, `,` to rename the current tab, or `1`–`9` to select a tab by
+position within the current session.
 A number with no matching tab does nothing. Press either prefix twice to
 send `Ctrl+Space` to the pane.
 
@@ -46,6 +47,7 @@ program and working directory when available. The current tab is marked.
 `Ctrl+Space` then `Shift+r`, resize with `h/j/k/l`, and press `Escape` to exit.
 `[` enters Rex's vi-style copy mode (`v` to select, `Ctrl+v` for a rectangle,
 `y` to yank); `]` pastes from the clipboard. `s` opens Rex's session picker.
+Use `$` (`Shift+4` on a US keyboard) after the prefix to rename the current session.
 
 Press the prefix, then `w`, to open a worktree in a new tab in the current Rex
 session. When the focused terminal's repository has multiple worktrees, pick
