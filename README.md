@@ -33,9 +33,10 @@ before stowing. Apply changes with `rex config reload`.
 The prefix is `Ctrl+Space`, or `Ctrl+Option+Space` if macOS intercepts it to
 switch input sources. Use `v` / `-` to split right / down, `c` to open a tab,
 `h/j/k/l` to focus panes, `m` to zoom, `x` to close, and `r` to reload. New
-shells inherit the focused terminal's working directory. Use `n` / `p` or
-`1`–`9` to switch tabs, and press either prefix twice to send `Ctrl+Space`
-to the pane.
+shells inherit the focused terminal's working directory. Use `n` / `p` to
+cycle tabs or `1`–`9` to select a tab by position within the current session.
+A number with no matching tab does nothing. Press either prefix twice to
+send `Ctrl+Space` to the pane.
 
 `H/J/K/L` resize by 2% of the split. For repeated resizing, use
 `Ctrl+Space` then `Shift+r`, resize with `h/j/k/l`, and press `Escape` to exit.

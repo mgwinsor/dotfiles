@@ -38,6 +38,24 @@ rex.action {
 }
 
 rex.action {
+  name = "session_tab_goto",
+  title = "Go to Tab in Current Session",
+  args = { index = "integer" },
+  run = function(ctx, args)
+    if not ctx.session_id then return end
+
+    local view = assert(rex.session.view {})
+    local tab = view.windows and view.windows[args.index]
+    if tab then
+      rex.client.queue("session.select", {
+        session_id = ctx.session_id,
+        window_id = tab.window_id,
+      })
+    end
+  end,
+}
+
+rex.action {
   name = "open_worktree_tab",
   title = "Open Git Worktree in New Tab",
   run = function(ctx)
@@ -125,7 +143,7 @@ bind_prefix("[", "pane.copy_mode.enter")
 bind_prefix("]", "pane.paste")
 
 for tab = 1, 9 do
-  bind_prefix(tab, "client.tab.goto", { index = tab })
+  bind_prefix(tab, "session_tab_goto", { index = tab })
 end
 
 -- Rex resizes by a percentage of the split. Use Shift+r to resize
