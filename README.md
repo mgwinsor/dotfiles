@@ -38,6 +38,10 @@ cycle tabs or `1`–`9` to select a tab by position within the current session.
 A number with no matching tab does nothing. Press either prefix twice to
 send `Ctrl+Space` to the pane.
 
+Use the prefix then `0` to open a searchable picker for the current session's
+tabs. It shows each tab's number, pane count, and the focused pane's foreground
+program and working directory when available. The current tab is marked.
+
 `H/J/K/L` resize by 2% of the split. For repeated resizing, use
 `Ctrl+Space` then `Shift+r`, resize with `h/j/k/l`, and press `Escape` to exit.
 `[` enters Rex's vi-style copy mode (`v` to select, `Ctrl+v` for a rectangle,

@@ -4,11 +4,18 @@ local function bind_prefix(key, action, args)
   rex.bind("ctrl+alt+space>" .. key, action, args)
 end
 
+local function terminal_foreground(block_id)
+  local process = rex.block.call("com.superlogical.terminal", "process", { block_id = block_id })
+  return process and process.foreground
+end
+
 local function terminal_cwd(ctx)
-  if ctx.block_id then
-    local process = rex.block.call("com.superlogical.terminal", "process")
-    return process and process.foreground and process.foreground.cwd
-  end
+  local foreground = ctx.block_id and terminal_foreground(ctx.block_id)
+  return foreground and foreground.cwd
+end
+
+local function select_tab(session_id, window_id)
+  rex.client.queue("session.select", { session_id = session_id, window_id = window_id })
 end
 
 -- Match tmux's pane_current_path, even when a foreground program has its
@@ -47,11 +54,54 @@ rex.action {
     local view = assert(rex.session.view {})
     local tab = view.windows and view.windows[args.index]
     if tab then
-      rex.client.queue("session.select", {
-        session_id = ctx.session_id,
-        window_id = tab.window_id,
+      select_tab(ctx.session_id, tab.window_id)
+    end
+  end,
+}
+
+rex.action {
+  name = "session_tab_picker",
+  title = "Pick Tab in Current Session",
+  run = function(ctx)
+    if not ctx.session_id then return end
+
+    local view = assert(rex.session.view {})
+    local items = {}
+    for index, tab in ipairs(view.windows or {}) do
+      local pane_count = 0
+      local focused
+      for _, layer in ipairs(tab.layers or {}) do
+        for _, pane in ipairs(layer.blocks or {}) do
+          pane_count = pane_count + 1
+          if pane.block_id == tab.focused_block_id then focused = pane end
+        end
+      end
+
+      local subtitle = { pane_count .. (pane_count == 1 and " pane" or " panes") }
+      if focused then
+        local is_terminal = focused.creator_name == "com.superlogical.terminal"
+        local foreground = is_terminal and terminal_foreground(focused.block_id)
+        table.insert(subtitle, foreground and foreground.name or focused.label)
+        if foreground and foreground.cwd then table.insert(subtitle, foreground.cwd) end
+      end
+
+      table.insert(items, {
+        id = tab.window_id,
+        title = index .. " · " .. tab.label,
+        subtitle = table.concat(subtitle, " · "),
+        detail = tab.window_id == view.active_window_id and "Current" or nil,
       })
     end
+    if #items == 0 then return end
+
+    local window_id, reason, detail = rex.ui.pick {
+      title = "Tabs in " .. view.label,
+      placeholder = "Filter tabs…",
+      items = items,
+    }
+    if reason == "cancelled" then return end
+    assert(window_id, detail or reason)
+    select_tab(ctx.session_id, window_id)
   end,
 }
 
@@ -137,6 +187,7 @@ bind_prefix("w", "open_worktree_tab")
 bind_prefix("n", "client.tab.next")
 bind_prefix("p", "client.tab.previous")
 bind_prefix(",", "client.tab.rename")
+bind_prefix("0", "session_tab_picker")
 
 -- Rex's built-in copy mode already has vi motions, v, ctrl+v, and y.
 bind_prefix("[", "pane.copy_mode.enter")
